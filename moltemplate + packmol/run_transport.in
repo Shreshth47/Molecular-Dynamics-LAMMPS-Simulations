@@ -1,0 +1,63 @@
+#  Phase 3: Salt Doping & Ion Transport (PEO + NaCl)
+
+units           real
+atom_style      full
+boundary        p p p
+
+# 1. Define the Forcefield Styles FIRST
+pair_style      lj/cut/coul/cut 10.0 10.0
+bond_style      harmonic
+angle_style     harmonic
+pair_modify     mix geometric tail no
+
+# 2. NOW Load the Polymer (making room for Na and Cl)
+read_data       pure_peo_melt.data extra/atom/types 2
+
+# 3. Define the New Ion Coeffs and Masses 
+# (The PEO coeffs are already loaded from the data file)
+mass            4 22.990            # Na
+pair_coeff      4 4  0.130  2.35    # Na-Na
+mass            5 35.450            # Cl
+pair_coeff      5 5  0.100  4.40    # Cl-Cl (Approx OPLS)
+
+# Stage 1: Injecting the Ions
+print "--- Injecting 16 Na+ and 16 Cl- ions ---"
+
+# Randomly insert 16 Na (Type 4) and 16 Cl (Type 5) into the box
+create_atoms    4 random 1 12345 NULL
+create_atoms    5 random 1 54321 NULL
+
+# Assign their electrical charges (+1 and -1)
+set             type 4 charge  1.0
+set             type 5 charge -1.0
+
+# Stage 2: Gentle Minimization (CRITICAL)
+print "--- Gently Resolving Overlaps ---"
+fix             relax all nve/limit 0.1
+minimize        1.0e-4 1.0e-6 1000 10000
+unfix           relax
+
+# Stage 3: High-Temperature Annealing (Melting the Salt in)
+print "--- Annealing at 400 K ---"
+reset_timestep  0
+timestep        1.0 
+
+velocity        all create 400.0 42 dist gaussian rot yes
+fix             1 all npt temp 400.0 400.0 100.0 iso 1.0 1.0 1000.0
+run             20000
+unfix           1
+
+print "--- Cooling back to 300 K ---"
+fix             2 all npt temp 300.0 300.0 100.0 iso 1.0 1.0 1000.0
+run             20000
+
+# Stage 4: Production Run & Transport Measurement
+print "--- Measuring Ion Transport (MSD) ---"
+
+dump            TRAJ_PROD all custom 100 single_ion.lammpstrj id type element x y z
+dump_modify     TRAJ_PROD sort id element C O H Na Cl
+
+# Run for 100,000 steps to watch them diffuse!
+run             100000
+
+print "Phase 3 Complete! Open transport.lammpstrj to watch the Na+ move!"

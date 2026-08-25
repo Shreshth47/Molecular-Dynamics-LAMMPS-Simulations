@@ -1,0 +1,283 @@
+# system.lt
+import "peo.lt"
+
+write_once("Data Boundary") {
+  -300.0 300.0 xlo xhi
+  -300.0 300.0 ylo yhi
+  -300.0 300.0 zlo zhi
+}
+
+# --- CHAIN 1 ---
+chain1 = new PEO [50].move(0, 0, 3.5)
+write("Data Bonds") {
+  $bond:link1_0 @bond:PEO/2 $atom:chain1[0]/O3 $atom:chain1[1]/C1
+  $bond:link1_1 @bond:PEO/2 $atom:chain1[1]/O3 $atom:chain1[2]/C1
+  $bond:link1_2 @bond:PEO/2 $atom:chain1[2]/O3 $atom:chain1[3]/C1
+  $bond:link1_3 @bond:PEO/2 $atom:chain1[3]/O3 $atom:chain1[4]/C1
+  $bond:link1_4 @bond:PEO/2 $atom:chain1[4]/O3 $atom:chain1[5]/C1
+  $bond:link1_5 @bond:PEO/2 $atom:chain1[5]/O3 $atom:chain1[6]/C1
+  $bond:link1_6 @bond:PEO/2 $atom:chain1[6]/O3 $atom:chain1[7]/C1
+  $bond:link1_7 @bond:PEO/2 $atom:chain1[7]/O3 $atom:chain1[8]/C1
+  $bond:link1_8 @bond:PEO/2 $atom:chain1[8]/O3 $atom:chain1[9]/C1
+  $bond:link1_9 @bond:PEO/2 $atom:chain1[9]/O3 $atom:chain1[10]/C1
+  $bond:link1_10 @bond:PEO/2 $atom:chain1[10]/O3 $atom:chain1[11]/C1
+  $bond:link1_11 @bond:PEO/2 $atom:chain1[11]/O3 $atom:chain1[12]/C1
+  $bond:link1_12 @bond:PEO/2 $atom:chain1[12]/O3 $atom:chain1[13]/C1
+  $bond:link1_13 @bond:PEO/2 $atom:chain1[13]/O3 $atom:chain1[14]/C1
+  $bond:link1_14 @bond:PEO/2 $atom:chain1[14]/O3 $atom:chain1[15]/C1
+  $bond:link1_15 @bond:PEO/2 $atom:chain1[15]/O3 $atom:chain1[16]/C1
+  $bond:link1_16 @bond:PEO/2 $atom:chain1[16]/O3 $atom:chain1[17]/C1
+  $bond:link1_17 @bond:PEO/2 $atom:chain1[17]/O3 $atom:chain1[18]/C1
+  $bond:link1_18 @bond:PEO/2 $atom:chain1[18]/O3 $atom:chain1[19]/C1
+  $bond:link1_19 @bond:PEO/2 $atom:chain1[19]/O3 $atom:chain1[20]/C1
+  $bond:link1_20 @bond:PEO/2 $atom:chain1[20]/O3 $atom:chain1[21]/C1
+  $bond:link1_21 @bond:PEO/2 $atom:chain1[21]/O3 $atom:chain1[22]/C1
+  $bond:link1_22 @bond:PEO/2 $atom:chain1[22]/O3 $atom:chain1[23]/C1
+  $bond:link1_23 @bond:PEO/2 $atom:chain1[23]/O3 $atom:chain1[24]/C1
+  $bond:link1_24 @bond:PEO/2 $atom:chain1[24]/O3 $atom:chain1[25]/C1
+  $bond:link1_25 @bond:PEO/2 $atom:chain1[25]/O3 $atom:chain1[26]/C1
+  $bond:link1_26 @bond:PEO/2 $atom:chain1[26]/O3 $atom:chain1[27]/C1
+  $bond:link1_27 @bond:PEO/2 $atom:chain1[27]/O3 $atom:chain1[28]/C1
+  $bond:link1_28 @bond:PEO/2 $atom:chain1[28]/O3 $atom:chain1[29]/C1
+  $bond:link1_29 @bond:PEO/2 $atom:chain1[29]/O3 $atom:chain1[30]/C1
+  $bond:link1_30 @bond:PEO/2 $atom:chain1[30]/O3 $atom:chain1[31]/C1
+  $bond:link1_31 @bond:PEO/2 $atom:chain1[31]/O3 $atom:chain1[32]/C1
+  $bond:link1_32 @bond:PEO/2 $atom:chain1[32]/O3 $atom:chain1[33]/C1
+  $bond:link1_33 @bond:PEO/2 $atom:chain1[33]/O3 $atom:chain1[34]/C1
+  $bond:link1_34 @bond:PEO/2 $atom:chain1[34]/O3 $atom:chain1[35]/C1
+  $bond:link1_35 @bond:PEO/2 $atom:chain1[35]/O3 $atom:chain1[36]/C1
+  $bond:link1_36 @bond:PEO/2 $atom:chain1[36]/O3 $atom:chain1[37]/C1
+  $bond:link1_37 @bond:PEO/2 $atom:chain1[37]/O3 $atom:chain1[38]/C1
+  $bond:link1_38 @bond:PEO/2 $atom:chain1[38]/O3 $atom:chain1[39]/C1
+  $bond:link1_39 @bond:PEO/2 $atom:chain1[39]/O3 $atom:chain1[40]/C1
+  $bond:link1_40 @bond:PEO/2 $atom:chain1[40]/O3 $atom:chain1[41]/C1
+  $bond:link1_41 @bond:PEO/2 $atom:chain1[41]/O3 $atom:chain1[42]/C1
+  $bond:link1_42 @bond:PEO/2 $atom:chain1[42]/O3 $atom:chain1[43]/C1
+  $bond:link1_43 @bond:PEO/2 $atom:chain1[43]/O3 $atom:chain1[44]/C1
+  $bond:link1_44 @bond:PEO/2 $atom:chain1[44]/O3 $atom:chain1[45]/C1
+  $bond:link1_45 @bond:PEO/2 $atom:chain1[45]/O3 $atom:chain1[46]/C1
+  $bond:link1_46 @bond:PEO/2 $atom:chain1[46]/O3 $atom:chain1[47]/C1
+  $bond:link1_47 @bond:PEO/2 $atom:chain1[47]/O3 $atom:chain1[48]/C1
+  $bond:link1_48 @bond:PEO/2 $atom:chain1[48]/O3 $atom:chain1[49]/C1
+}
+
+# --- CHAIN 2 ---
+chain2 = new PEO [50].move(0, 0, 3.5)
+chain2[*].move(50.0, 0, 0)
+write("Data Bonds") {
+  $bond:link2_0 @bond:PEO/2 $atom:chain2[0]/O3 $atom:chain2[1]/C1
+  $bond:link2_1 @bond:PEO/2 $atom:chain2[1]/O3 $atom:chain2[2]/C1
+  $bond:link2_2 @bond:PEO/2 $atom:chain2[2]/O3 $atom:chain2[3]/C1
+  $bond:link2_3 @bond:PEO/2 $atom:chain2[3]/O3 $atom:chain2[4]/C1
+  $bond:link2_4 @bond:PEO/2 $atom:chain2[4]/O3 $atom:chain2[5]/C1
+  $bond:link2_5 @bond:PEO/2 $atom:chain2[5]/O3 $atom:chain2[6]/C1
+  $bond:link2_6 @bond:PEO/2 $atom:chain2[6]/O3 $atom:chain2[7]/C1
+  $bond:link2_7 @bond:PEO/2 $atom:chain2[7]/O3 $atom:chain2[8]/C1
+  $bond:link2_8 @bond:PEO/2 $atom:chain2[8]/O3 $atom:chain2[9]/C1
+  $bond:link2_9 @bond:PEO/2 $atom:chain2[9]/O3 $atom:chain2[10]/C1
+  $bond:link2_10 @bond:PEO/2 $atom:chain2[10]/O3 $atom:chain2[11]/C1
+  $bond:link2_11 @bond:PEO/2 $atom:chain2[11]/O3 $atom:chain2[12]/C1
+  $bond:link2_12 @bond:PEO/2 $atom:chain2[12]/O3 $atom:chain2[13]/C1
+  $bond:link2_13 @bond:PEO/2 $atom:chain2[13]/O3 $atom:chain2[14]/C1
+  $bond:link2_14 @bond:PEO/2 $atom:chain2[14]/O3 $atom:chain2[15]/C1
+  $bond:link2_15 @bond:PEO/2 $atom:chain2[15]/O3 $atom:chain2[16]/C1
+  $bond:link2_16 @bond:PEO/2 $atom:chain2[16]/O3 $atom:chain2[17]/C1
+  $bond:link2_17 @bond:PEO/2 $atom:chain2[17]/O3 $atom:chain2[18]/C1
+  $bond:link2_18 @bond:PEO/2 $atom:chain2[18]/O3 $atom:chain2[19]/C1
+  $bond:link2_19 @bond:PEO/2 $atom:chain2[19]/O3 $atom:chain2[20]/C1
+  $bond:link2_20 @bond:PEO/2 $atom:chain2[20]/O3 $atom:chain2[21]/C1
+  $bond:link2_21 @bond:PEO/2 $atom:chain2[21]/O3 $atom:chain2[22]/C1
+  $bond:link2_22 @bond:PEO/2 $atom:chain2[22]/O3 $atom:chain2[23]/C1
+  $bond:link2_23 @bond:PEO/2 $atom:chain2[23]/O3 $atom:chain2[24]/C1
+  $bond:link2_24 @bond:PEO/2 $atom:chain2[24]/O3 $atom:chain2[25]/C1
+  $bond:link2_25 @bond:PEO/2 $atom:chain2[25]/O3 $atom:chain2[26]/C1
+  $bond:link2_26 @bond:PEO/2 $atom:chain2[26]/O3 $atom:chain2[27]/C1
+  $bond:link2_27 @bond:PEO/2 $atom:chain2[27]/O3 $atom:chain2[28]/C1
+  $bond:link2_28 @bond:PEO/2 $atom:chain2[28]/O3 $atom:chain2[29]/C1
+  $bond:link2_29 @bond:PEO/2 $atom:chain2[29]/O3 $atom:chain2[30]/C1
+  $bond:link2_30 @bond:PEO/2 $atom:chain2[30]/O3 $atom:chain2[31]/C1
+  $bond:link2_31 @bond:PEO/2 $atom:chain2[31]/O3 $atom:chain2[32]/C1
+  $bond:link2_32 @bond:PEO/2 $atom:chain2[32]/O3 $atom:chain2[33]/C1
+  $bond:link2_33 @bond:PEO/2 $atom:chain2[33]/O3 $atom:chain2[34]/C1
+  $bond:link2_34 @bond:PEO/2 $atom:chain2[34]/O3 $atom:chain2[35]/C1
+  $bond:link2_35 @bond:PEO/2 $atom:chain2[35]/O3 $atom:chain2[36]/C1
+  $bond:link2_36 @bond:PEO/2 $atom:chain2[36]/O3 $atom:chain2[37]/C1
+  $bond:link2_37 @bond:PEO/2 $atom:chain2[37]/O3 $atom:chain2[38]/C1
+  $bond:link2_38 @bond:PEO/2 $atom:chain2[38]/O3 $atom:chain2[39]/C1
+  $bond:link2_39 @bond:PEO/2 $atom:chain2[39]/O3 $atom:chain2[40]/C1
+  $bond:link2_40 @bond:PEO/2 $atom:chain2[40]/O3 $atom:chain2[41]/C1
+  $bond:link2_41 @bond:PEO/2 $atom:chain2[41]/O3 $atom:chain2[42]/C1
+  $bond:link2_42 @bond:PEO/2 $atom:chain2[42]/O3 $atom:chain2[43]/C1
+  $bond:link2_43 @bond:PEO/2 $atom:chain2[43]/O3 $atom:chain2[44]/C1
+  $bond:link2_44 @bond:PEO/2 $atom:chain2[44]/O3 $atom:chain2[45]/C1
+  $bond:link2_45 @bond:PEO/2 $atom:chain2[45]/O3 $atom:chain2[46]/C1
+  $bond:link2_46 @bond:PEO/2 $atom:chain2[46]/O3 $atom:chain2[47]/C1
+  $bond:link2_47 @bond:PEO/2 $atom:chain2[47]/O3 $atom:chain2[48]/C1
+  $bond:link2_48 @bond:PEO/2 $atom:chain2[48]/O3 $atom:chain2[49]/C1
+}
+
+# --- CHAIN 3 ---
+chain3 = new PEO [50].move(0, 0, 3.5)
+chain3[*].move(100.0, 0, 0)
+write("Data Bonds") {
+  $bond:link3_0 @bond:PEO/2 $atom:chain3[0]/O3 $atom:chain3[1]/C1
+  $bond:link3_1 @bond:PEO/2 $atom:chain3[1]/O3 $atom:chain3[2]/C1
+  $bond:link3_2 @bond:PEO/2 $atom:chain3[2]/O3 $atom:chain3[3]/C1
+  $bond:link3_3 @bond:PEO/2 $atom:chain3[3]/O3 $atom:chain3[4]/C1
+  $bond:link3_4 @bond:PEO/2 $atom:chain3[4]/O3 $atom:chain3[5]/C1
+  $bond:link3_5 @bond:PEO/2 $atom:chain3[5]/O3 $atom:chain3[6]/C1
+  $bond:link3_6 @bond:PEO/2 $atom:chain3[6]/O3 $atom:chain3[7]/C1
+  $bond:link3_7 @bond:PEO/2 $atom:chain3[7]/O3 $atom:chain3[8]/C1
+  $bond:link3_8 @bond:PEO/2 $atom:chain3[8]/O3 $atom:chain3[9]/C1
+  $bond:link3_9 @bond:PEO/2 $atom:chain3[9]/O3 $atom:chain3[10]/C1
+  $bond:link3_10 @bond:PEO/2 $atom:chain3[10]/O3 $atom:chain3[11]/C1
+  $bond:link3_11 @bond:PEO/2 $atom:chain3[11]/O3 $atom:chain3[12]/C1
+  $bond:link3_12 @bond:PEO/2 $atom:chain3[12]/O3 $atom:chain3[13]/C1
+  $bond:link3_13 @bond:PEO/2 $atom:chain3[13]/O3 $atom:chain3[14]/C1
+  $bond:link3_14 @bond:PEO/2 $atom:chain3[14]/O3 $atom:chain3[15]/C1
+  $bond:link3_15 @bond:PEO/2 $atom:chain3[15]/O3 $atom:chain3[16]/C1
+  $bond:link3_16 @bond:PEO/2 $atom:chain3[16]/O3 $atom:chain3[17]/C1
+  $bond:link3_17 @bond:PEO/2 $atom:chain3[17]/O3 $atom:chain3[18]/C1
+  $bond:link3_18 @bond:PEO/2 $atom:chain3[18]/O3 $atom:chain3[19]/C1
+  $bond:link3_19 @bond:PEO/2 $atom:chain3[19]/O3 $atom:chain3[20]/C1
+  $bond:link3_20 @bond:PEO/2 $atom:chain3[20]/O3 $atom:chain3[21]/C1
+  $bond:link3_21 @bond:PEO/2 $atom:chain3[21]/O3 $atom:chain3[22]/C1
+  $bond:link3_22 @bond:PEO/2 $atom:chain3[22]/O3 $atom:chain3[23]/C1
+  $bond:link3_23 @bond:PEO/2 $atom:chain3[23]/O3 $atom:chain3[24]/C1
+  $bond:link3_24 @bond:PEO/2 $atom:chain3[24]/O3 $atom:chain3[25]/C1
+  $bond:link3_25 @bond:PEO/2 $atom:chain3[25]/O3 $atom:chain3[26]/C1
+  $bond:link3_26 @bond:PEO/2 $atom:chain3[26]/O3 $atom:chain3[27]/C1
+  $bond:link3_27 @bond:PEO/2 $atom:chain3[27]/O3 $atom:chain3[28]/C1
+  $bond:link3_28 @bond:PEO/2 $atom:chain3[28]/O3 $atom:chain3[29]/C1
+  $bond:link3_29 @bond:PEO/2 $atom:chain3[29]/O3 $atom:chain3[30]/C1
+  $bond:link3_30 @bond:PEO/2 $atom:chain3[30]/O3 $atom:chain3[31]/C1
+  $bond:link3_31 @bond:PEO/2 $atom:chain3[31]/O3 $atom:chain3[32]/C1
+  $bond:link3_32 @bond:PEO/2 $atom:chain3[32]/O3 $atom:chain3[33]/C1
+  $bond:link3_33 @bond:PEO/2 $atom:chain3[33]/O3 $atom:chain3[34]/C1
+  $bond:link3_34 @bond:PEO/2 $atom:chain3[34]/O3 $atom:chain3[35]/C1
+  $bond:link3_35 @bond:PEO/2 $atom:chain3[35]/O3 $atom:chain3[36]/C1
+  $bond:link3_36 @bond:PEO/2 $atom:chain3[36]/O3 $atom:chain3[37]/C1
+  $bond:link3_37 @bond:PEO/2 $atom:chain3[37]/O3 $atom:chain3[38]/C1
+  $bond:link3_38 @bond:PEO/2 $atom:chain3[38]/O3 $atom:chain3[39]/C1
+  $bond:link3_39 @bond:PEO/2 $atom:chain3[39]/O3 $atom:chain3[40]/C1
+  $bond:link3_40 @bond:PEO/2 $atom:chain3[40]/O3 $atom:chain3[41]/C1
+  $bond:link3_41 @bond:PEO/2 $atom:chain3[41]/O3 $atom:chain3[42]/C1
+  $bond:link3_42 @bond:PEO/2 $atom:chain3[42]/O3 $atom:chain3[43]/C1
+  $bond:link3_43 @bond:PEO/2 $atom:chain3[43]/O3 $atom:chain3[44]/C1
+  $bond:link3_44 @bond:PEO/2 $atom:chain3[44]/O3 $atom:chain3[45]/C1
+  $bond:link3_45 @bond:PEO/2 $atom:chain3[45]/O3 $atom:chain3[46]/C1
+  $bond:link3_46 @bond:PEO/2 $atom:chain3[46]/O3 $atom:chain3[47]/C1
+  $bond:link3_47 @bond:PEO/2 $atom:chain3[47]/O3 $atom:chain3[48]/C1
+  $bond:link3_48 @bond:PEO/2 $atom:chain3[48]/O3 $atom:chain3[49]/C1
+}
+
+# --- CHAIN 4 ---
+chain4 = new PEO [50].move(0, 0, 3.5)
+chain4[*].move(150.0, 0, 0)
+write("Data Bonds") {
+  $bond:link4_0 @bond:PEO/2 $atom:chain4[0]/O3 $atom:chain4[1]/C1
+  $bond:link4_1 @bond:PEO/2 $atom:chain4[1]/O3 $atom:chain4[2]/C1
+  $bond:link4_2 @bond:PEO/2 $atom:chain4[2]/O3 $atom:chain4[3]/C1
+  $bond:link4_3 @bond:PEO/2 $atom:chain4[3]/O3 $atom:chain4[4]/C1
+  $bond:link4_4 @bond:PEO/2 $atom:chain4[4]/O3 $atom:chain4[5]/C1
+  $bond:link4_5 @bond:PEO/2 $atom:chain4[5]/O3 $atom:chain4[6]/C1
+  $bond:link4_6 @bond:PEO/2 $atom:chain4[6]/O3 $atom:chain4[7]/C1
+  $bond:link4_7 @bond:PEO/2 $atom:chain4[7]/O3 $atom:chain4[8]/C1
+  $bond:link4_8 @bond:PEO/2 $atom:chain4[8]/O3 $atom:chain4[9]/C1
+  $bond:link4_9 @bond:PEO/2 $atom:chain4[9]/O3 $atom:chain4[10]/C1
+  $bond:link4_10 @bond:PEO/2 $atom:chain4[10]/O3 $atom:chain4[11]/C1
+  $bond:link4_11 @bond:PEO/2 $atom:chain4[11]/O3 $atom:chain4[12]/C1
+  $bond:link4_12 @bond:PEO/2 $atom:chain4[12]/O3 $atom:chain4[13]/C1
+  $bond:link4_13 @bond:PEO/2 $atom:chain4[13]/O3 $atom:chain4[14]/C1
+  $bond:link4_14 @bond:PEO/2 $atom:chain4[14]/O3 $atom:chain4[15]/C1
+  $bond:link4_15 @bond:PEO/2 $atom:chain4[15]/O3 $atom:chain4[16]/C1
+  $bond:link4_16 @bond:PEO/2 $atom:chain4[16]/O3 $atom:chain4[17]/C1
+  $bond:link4_17 @bond:PEO/2 $atom:chain4[17]/O3 $atom:chain4[18]/C1
+  $bond:link4_18 @bond:PEO/2 $atom:chain4[18]/O3 $atom:chain4[19]/C1
+  $bond:link4_19 @bond:PEO/2 $atom:chain4[19]/O3 $atom:chain4[20]/C1
+  $bond:link4_20 @bond:PEO/2 $atom:chain4[20]/O3 $atom:chain4[21]/C1
+  $bond:link4_21 @bond:PEO/2 $atom:chain4[21]/O3 $atom:chain4[22]/C1
+  $bond:link4_22 @bond:PEO/2 $atom:chain4[22]/O3 $atom:chain4[23]/C1
+  $bond:link4_23 @bond:PEO/2 $atom:chain4[23]/O3 $atom:chain4[24]/C1
+  $bond:link4_24 @bond:PEO/2 $atom:chain4[24]/O3 $atom:chain4[25]/C1
+  $bond:link4_25 @bond:PEO/2 $atom:chain4[25]/O3 $atom:chain4[26]/C1
+  $bond:link4_26 @bond:PEO/2 $atom:chain4[26]/O3 $atom:chain4[27]/C1
+  $bond:link4_27 @bond:PEO/2 $atom:chain4[27]/O3 $atom:chain4[28]/C1
+  $bond:link4_28 @bond:PEO/2 $atom:chain4[28]/O3 $atom:chain4[29]/C1
+  $bond:link4_29 @bond:PEO/2 $atom:chain4[29]/O3 $atom:chain4[30]/C1
+  $bond:link4_30 @bond:PEO/2 $atom:chain4[30]/O3 $atom:chain4[31]/C1
+  $bond:link4_31 @bond:PEO/2 $atom:chain4[31]/O3 $atom:chain4[32]/C1
+  $bond:link4_32 @bond:PEO/2 $atom:chain4[32]/O3 $atom:chain4[33]/C1
+  $bond:link4_33 @bond:PEO/2 $atom:chain4[33]/O3 $atom:chain4[34]/C1
+  $bond:link4_34 @bond:PEO/2 $atom:chain4[34]/O3 $atom:chain4[35]/C1
+  $bond:link4_35 @bond:PEO/2 $atom:chain4[35]/O3 $atom:chain4[36]/C1
+  $bond:link4_36 @bond:PEO/2 $atom:chain4[36]/O3 $atom:chain4[37]/C1
+  $bond:link4_37 @bond:PEO/2 $atom:chain4[37]/O3 $atom:chain4[38]/C1
+  $bond:link4_38 @bond:PEO/2 $atom:chain4[38]/O3 $atom:chain4[39]/C1
+  $bond:link4_39 @bond:PEO/2 $atom:chain4[39]/O3 $atom:chain4[40]/C1
+  $bond:link4_40 @bond:PEO/2 $atom:chain4[40]/O3 $atom:chain4[41]/C1
+  $bond:link4_41 @bond:PEO/2 $atom:chain4[41]/O3 $atom:chain4[42]/C1
+  $bond:link4_42 @bond:PEO/2 $atom:chain4[42]/O3 $atom:chain4[43]/C1
+  $bond:link4_43 @bond:PEO/2 $atom:chain4[43]/O3 $atom:chain4[44]/C1
+  $bond:link4_44 @bond:PEO/2 $atom:chain4[44]/O3 $atom:chain4[45]/C1
+  $bond:link4_45 @bond:PEO/2 $atom:chain4[45]/O3 $atom:chain4[46]/C1
+  $bond:link4_46 @bond:PEO/2 $atom:chain4[46]/O3 $atom:chain4[47]/C1
+  $bond:link4_47 @bond:PEO/2 $atom:chain4[47]/O3 $atom:chain4[48]/C1
+  $bond:link4_48 @bond:PEO/2 $atom:chain4[48]/O3 $atom:chain4[49]/C1
+}
+
+# --- CHAIN 5 ---
+chain5 = new PEO [50].move(0, 0, 3.5)
+chain5[*].move(200.0, 0, 0)
+write("Data Bonds") {
+  $bond:link5_0 @bond:PEO/2 $atom:chain5[0]/O3 $atom:chain5[1]/C1
+  $bond:link5_1 @bond:PEO/2 $atom:chain5[1]/O3 $atom:chain5[2]/C1
+  $bond:link5_2 @bond:PEO/2 $atom:chain5[2]/O3 $atom:chain5[3]/C1
+  $bond:link5_3 @bond:PEO/2 $atom:chain5[3]/O3 $atom:chain5[4]/C1
+  $bond:link5_4 @bond:PEO/2 $atom:chain5[4]/O3 $atom:chain5[5]/C1
+  $bond:link5_5 @bond:PEO/2 $atom:chain5[5]/O3 $atom:chain5[6]/C1
+  $bond:link5_6 @bond:PEO/2 $atom:chain5[6]/O3 $atom:chain5[7]/C1
+  $bond:link5_7 @bond:PEO/2 $atom:chain5[7]/O3 $atom:chain5[8]/C1
+  $bond:link5_8 @bond:PEO/2 $atom:chain5[8]/O3 $atom:chain5[9]/C1
+  $bond:link5_9 @bond:PEO/2 $atom:chain5[9]/O3 $atom:chain5[10]/C1
+  $bond:link5_10 @bond:PEO/2 $atom:chain5[10]/O3 $atom:chain5[11]/C1
+  $bond:link5_11 @bond:PEO/2 $atom:chain5[11]/O3 $atom:chain5[12]/C1
+  $bond:link5_12 @bond:PEO/2 $atom:chain5[12]/O3 $atom:chain5[13]/C1
+  $bond:link5_13 @bond:PEO/2 $atom:chain5[13]/O3 $atom:chain5[14]/C1
+  $bond:link5_14 @bond:PEO/2 $atom:chain5[14]/O3 $atom:chain5[15]/C1
+  $bond:link5_15 @bond:PEO/2 $atom:chain5[15]/O3 $atom:chain5[16]/C1
+  $bond:link5_16 @bond:PEO/2 $atom:chain5[16]/O3 $atom:chain5[17]/C1
+  $bond:link5_17 @bond:PEO/2 $atom:chain5[17]/O3 $atom:chain5[18]/C1
+  $bond:link5_18 @bond:PEO/2 $atom:chain5[18]/O3 $atom:chain5[19]/C1
+  $bond:link5_19 @bond:PEO/2 $atom:chain5[19]/O3 $atom:chain5[20]/C1
+  $bond:link5_20 @bond:PEO/2 $atom:chain5[20]/O3 $atom:chain5[21]/C1
+  $bond:link5_21 @bond:PEO/2 $atom:chain5[21]/O3 $atom:chain5[22]/C1
+  $bond:link5_22 @bond:PEO/2 $atom:chain5[22]/O3 $atom:chain5[23]/C1
+  $bond:link5_23 @bond:PEO/2 $atom:chain5[23]/O3 $atom:chain5[24]/C1
+  $bond:link5_24 @bond:PEO/2 $atom:chain5[24]/O3 $atom:chain5[25]/C1
+  $bond:link5_25 @bond:PEO/2 $atom:chain5[25]/O3 $atom:chain5[26]/C1
+  $bond:link5_26 @bond:PEO/2 $atom:chain5[26]/O3 $atom:chain5[27]/C1
+  $bond:link5_27 @bond:PEO/2 $atom:chain5[27]/O3 $atom:chain5[28]/C1
+  $bond:link5_28 @bond:PEO/2 $atom:chain5[28]/O3 $atom:chain5[29]/C1
+  $bond:link5_29 @bond:PEO/2 $atom:chain5[29]/O3 $atom:chain5[30]/C1
+  $bond:link5_30 @bond:PEO/2 $atom:chain5[30]/O3 $atom:chain5[31]/C1
+  $bond:link5_31 @bond:PEO/2 $atom:chain5[31]/O3 $atom:chain5[32]/C1
+  $bond:link5_32 @bond:PEO/2 $atom:chain5[32]/O3 $atom:chain5[33]/C1
+  $bond:link5_33 @bond:PEO/2 $atom:chain5[33]/O3 $atom:chain5[34]/C1
+  $bond:link5_34 @bond:PEO/2 $atom:chain5[34]/O3 $atom:chain5[35]/C1
+  $bond:link5_35 @bond:PEO/2 $atom:chain5[35]/O3 $atom:chain5[36]/C1
+  $bond:link5_36 @bond:PEO/2 $atom:chain5[36]/O3 $atom:chain5[37]/C1
+  $bond:link5_37 @bond:PEO/2 $atom:chain5[37]/O3 $atom:chain5[38]/C1
+  $bond:link5_38 @bond:PEO/2 $atom:chain5[38]/O3 $atom:chain5[39]/C1
+  $bond:link5_39 @bond:PEO/2 $atom:chain5[39]/O3 $atom:chain5[40]/C1
+  $bond:link5_40 @bond:PEO/2 $atom:chain5[40]/O3 $atom:chain5[41]/C1
+  $bond:link5_41 @bond:PEO/2 $atom:chain5[41]/O3 $atom:chain5[42]/C1
+  $bond:link5_42 @bond:PEO/2 $atom:chain5[42]/O3 $atom:chain5[43]/C1
+  $bond:link5_43 @bond:PEO/2 $atom:chain5[43]/O3 $atom:chain5[44]/C1
+  $bond:link5_44 @bond:PEO/2 $atom:chain5[44]/O3 $atom:chain5[45]/C1
+  $bond:link5_45 @bond:PEO/2 $atom:chain5[45]/O3 $atom:chain5[46]/C1
+  $bond:link5_46 @bond:PEO/2 $atom:chain5[46]/O3 $atom:chain5[47]/C1
+  $bond:link5_47 @bond:PEO/2 $atom:chain5[47]/O3 $atom:chain5[48]/C1
+  $bond:link5_48 @bond:PEO/2 $atom:chain5[48]/O3 $atom:chain5[49]/C1
+}
+

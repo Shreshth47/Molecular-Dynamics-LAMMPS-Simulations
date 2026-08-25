@@ -1,0 +1,110 @@
+# ============================================================
+# LAMMPS Input Script: Nafion EW1100 Polymer Simulation
+# Force Field: OPLS-AA (Venkatnathan et al., J. Phys. Chem. B 2007)
+# System: Nafion repeat unit chain with sulfonic acid groups
+# ============================================================
+
+# ---------- Initialization ----------
+units           real
+atom_style      full
+boundary        p p p
+dielectric      1.0
+
+# ---------- Force Field Style ----------
+pair_style      lj/cut/coul/long 12.0 12.0
+pair_modify     mix arithmetic tail yes
+bond_style      harmonic
+angle_style     harmonic
+dihedral_style  opls
+kspace_style    pppm 1.0e-4
+
+# ---------- Read Data ----------
+read_data       nafion.data
+
+# ---------- Pair Coefficients (LJ: epsilon kcal/mol, sigma A) ----------
+# Type 1: C backbone (CF2)
+pair_coeff  1 1   0.066   3.500   # C-C backbone
+# Type 2: C branch (CF)
+pair_coeff  2 2   0.066   3.500   # C branch
+# Type 3: F fluorine
+pair_coeff  3 3   0.053   2.950   # F backbone
+# Type 4: C side chain (CF2)
+pair_coeff  4 4   0.066   3.500   # C sidechain
+# Type 5: O ether oxygen
+pair_coeff  5 5   0.140   3.000   # O ether
+# Type 6: S sulfonate
+pair_coeff  6 6   0.250   3.550   # S sulfonate
+# Type 7: H acidic proton
+pair_coeff  7 7   0.030   0.000   # H (TIP-style, no LJ)
+
+# ---------- Neighbor List ----------
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+# ---------- Energy Minimization ----------
+thermo          100
+thermo_style    custom step temp press pe ke etotal density
+
+print "============================================"
+print " STEP 1: Energy Minimization"
+print "============================================"
+minimize        1.0e-6 1.0e-8 10000 100000
+
+# ---------- Set Initial Velocities ----------
+velocity        all create 300.0 12345 mom yes rot yes dist gaussian
+
+# ---------- NVT Equilibration (Heat up) ----------
+print "============================================"
+print " STEP 2: NVT Equilibration at 300K"
+print "============================================"
+fix             1 all nvt temp 300.0 300.0 100.0
+timestep        1.0
+thermo          500
+run             50000
+unfix           1
+
+# ---------- NPT Equilibration (Pressure relaxation) ----------
+print "============================================"
+print " STEP 3: NPT Equilibration at 300K, 1atm"
+print "============================================"
+fix             2 all npt temp 300.0 300.0 100.0 iso 1.0 1.0 1000.0
+thermo          500
+dump            1 all custom 1000 nafion_equil.lammpstrj id mol type x y z
+dump_modify     1 sort id
+run             100000
+unfix           2
+undump          1
+
+# ---------- Production Run ----------
+print "============================================"
+print " STEP 4: Production NVT Run"
+print "============================================"
+fix             3 all nvt temp 300.0 300.0 100.0
+thermo          1000
+thermo_style    custom step temp press pe ke etotal vol density
+
+# Trajectory output
+dump            2 all custom 2000 nafion_prod.lammpstrj id mol type x y z vx vy vz
+dump_modify     2 sort id
+
+# Restart files
+restart         50000 nafion.restart1 nafion.restart2
+
+# MSD for diffusion calculation
+compute         msd_S  all msd com yes
+fix             msd_out all ave/time 100 1 100 c_msd_S[4] file nafion_msd.dat
+
+run             500000
+unfix           3
+undump          2
+
+# ---------- Final Output ----------
+write_data      nafion_final.data
+write_restart   nafion_final.restart
+
+print "============================================"
+print " Simulation complete!"
+print " Check: nafion_prod.lammpstrj for trajectory"
+print " Check: nafion_msd.dat for diffusion data"
+print "============================================"
+

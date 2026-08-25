@@ -1,0 +1,49 @@
+# peo.lt
+# Blueprint for a PEO polymer chain
+
+PEO {
+
+  # ─── Define the Force Field Parameters ───
+  write_once("In Settings") {
+    # Notice we swapped the numbers for @atom, @bond, and @angle variables!
+    pair_coeff      @atom:C @atom:C  0.066  3.50    # C-C
+    pair_coeff      @atom:O @atom:O  0.140  2.90    # O-O
+    pair_coeff      @atom:H @atom:H  0.030  2.50    # H-H
+    
+    bond_coeff      @bond:1  2242.6  1.529    # C-C
+    bond_coeff      @bond:2  2677.8  1.410    # C-O
+    bond_coeff      @bond:3  2845.1  1.090    # C-H
+    
+    angle_coeff     @angle:1   100.0  109.5    # C-C-O
+    angle_coeff     @angle:2    60.0  111.8    # C-O-C
+    angle_coeff     @angle:3    76.7  107.8    # H-C-H
+    angle_coeff     @angle:4    75.0  110.7    # H-C-C
+    angle_coeff     @angle:5    75.0  109.5    # H-C-O
+  }
+
+  write_once("Data Masses") {
+    @atom:C  12.011
+    @atom:O  15.999
+    @atom:H   1.008
+  }
+
+  # ─── Define the Monomer Unit [ -CH2-CH2-O- ] ───
+  write("Data Atoms") {
+    $atom:C1  $mol:... @atom:C   0.14   -1.25  -2.54   1.43
+    $atom:H1a $mol:... @atom:H   0.03   -0.29  -2.89   1.83
+    $atom:H1b $mol:... @atom:H   0.03   -1.49  -1.26   1.95
+    $atom:C2  $mol:... @atom:C   0.14   -2.50   1.00   0.95
+    $atom:H2a $mol:... @atom:H   0.03   -2.74   0.39   0.08
+    $atom:H2b $mol:... @atom:H   0.03   -2.78   1.08   2.99
+    $atom:O3  $mol:... @atom:O  -0.28   -0.85  -1.08  -0.27
+  }
+
+  write("Data Bonds") {
+    $bond:b1 @bond:1 $atom:C1 $atom:C2
+    $bond:b2 @bond:3 $atom:C1 $atom:H1a
+    $bond:b3 @bond:3 $atom:C1 $atom:H1b
+    $bond:b4 @bond:2 $atom:C2 $atom:O3
+    $bond:b5 @bond:3 $atom:C2 $atom:H2a
+    $bond:b6 @bond:3 $atom:C2 $atom:H2b
+  }
+}

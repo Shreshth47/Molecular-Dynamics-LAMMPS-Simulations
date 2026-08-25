@@ -1,0 +1,45 @@
+# ====================================================================
+#  Pure PEO Melt Simulation (No Salt)
+# ====================================================================
+
+units           real
+atom_style      full
+boundary        p p p
+
+# 1. Define Forcefield
+pair_style      lj/cut/coul/cut 10.0 10.0
+bond_style      harmonic
+angle_style     harmonic
+pair_modify     mix geometric tail no
+
+# 2. Load the Pure Polymer Data
+# Notice we removed the "extra/atom/types 2" because we aren't adding salt!
+read_data       pure_peo_melt.data 
+
+# 3. Equilibration and Dynamics (300 K)
+print "--- Running Pure Polymer Dynamics ---"
+reset_timestep  0
+timestep        1.0 
+
+velocity        all create 300.0 42 dist gaussian rot yes
+fix             1 all npt temp 300.0 300.0 100.0 iso 1.0 1.0 1000.0
+
+# ====================================================================
+# NEW CODE: Radius of Gyration Data Collection
+# ====================================================================
+# 1. Group the atoms into their 5 distinct polymer chains
+compute         chain_chunks all chunk/atom molecule
+
+# 2. Calculate the Rg for each of those 5 chains
+compute         chain_Rg all gyration/chunk chain_chunks
+
+# 3. Save the Rg values to a file every 1,000 steps
+fix             save_Rg all ave/time 1 1 1000 c_chain_Rg file rg_data.txt mode vector
+# ====================================================================
+
+dump            TRAJ_PURE all custom 1000 pure_peo.lammpstrj id type element x y z
+dump_modify     TRAJ_PURE sort id element C O H
+
+run             100000
+
+print "Pure Polymer Run Complete! Open pure_peo.lammpstrj in OVITO."

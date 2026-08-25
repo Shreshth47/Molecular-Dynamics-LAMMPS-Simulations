@@ -1,0 +1,14 @@
+# Notice we swapped the numbers for @atom, @bond, and @angle variables!
+pair_coeff      1 1  0.066  3.50    # C-C
+pair_coeff      2 2  0.140  2.90    # O-O
+pair_coeff      3 3  0.030  2.50    # H-H
+
+bond_coeff      1  2242.6  1.529    # C-C
+bond_coeff      2  2677.8  1.410    # C-O
+bond_coeff      3  2845.1  1.090    # C-H
+
+angle_coeff     1   100.0  109.5    # C-C-O
+angle_coeff     2    60.0  111.8    # C-O-C
+angle_coeff     3    76.7  107.8    # H-C-H
+angle_coeff     4    75.0  110.7    # H-C-C
+angle_coeff     5    75.0  109.5    # H-C-O

@@ -1,0 +1,66 @@
+#  Phase 2: Compress Moltemplate PEO Chains into a Dense Melt
+
+# 1. System Initialization 
+units           real
+atom_style      full
+boundary        p p p
+
+pair_style      lj/cut/coul/cut 10.0 10.0
+bond_style      harmonic
+angle_style     harmonic
+pair_modify     mix geometric tail no
+
+# 2. Load the Moltemplate Data and Settings
+read_data       system.data
+include         system.in.settings
+
+# Set neighborhood parameters for stability
+neighbor        2.0  bin
+neigh_modify    every 1 delay 0 check yes
+
+# Output thermodynamics every 500 steps
+thermo          500
+thermo_style    custom step temp density vol etotal pe press
+
+# Stage 1: Initial Minimization
+print "--- Minimising Initial Sparse Structure ---"
+# NVE limit prevents atoms from exploding if they were placed too closely
+fix             relax all nve/limit 0.1
+minimize        1.0e-4 1.0e-6 1000 10000
+unfix           relax
+
+# Stage 2: Box Compression (Folding the Melt)
+print "--- Compressing Box to Target Density ---"
+reset_timestep  0
+timestep        0.5 
+
+# Give atoms some initial thermal energy
+velocity        all create 300.0 42 dist gaussian rot yes
+
+# Run NVT while squishing the box from 600 A down to ~44.0 A
+# We use -22.0 to 22.0 on all axes to achieve a realistic polymer density
+fix             1 all nvt temp 300.0 300.0 100.0
+fix             2 all deform 1 x final -22.0 22.0 y final -22.0 22.0 z final -22.0 22.0 remap x
+
+# Save the trajectory so you can watch it fold in OVITO!
+dump            TRAJ_COMPRESS all custom 1000 compress.lammpstrj id type element x y z
+dump_modify     TRAJ_COMPRESS sort id element C O H
+
+run             50000
+unfix           2
+undump          TRAJ_COMPRESS
+
+# Stage 3: NPT Equilibration 
+print "--- NPT Equilibration (Letting volume settle naturally) ---"
+unfix           1
+# Switch to NPT to let the box expand/contract slightly to reach 1 atm
+fix             3 all npt temp 300.0 300.0 100.0 iso 1.0 1.0 1000.0
+
+dump            TRAJ_EQ all custom 1000 eq_melt.lammpstrj id type element x y z
+dump_modify     TRAJ_EQ sort id element C O H
+
+run             100000
+
+# Save the final, dense, charge-neutral polymer box!
+write_data      pure_peo_melt.data
+print "Phase 2 Complete! Open eq_melt.lammpstrj in OVITO."

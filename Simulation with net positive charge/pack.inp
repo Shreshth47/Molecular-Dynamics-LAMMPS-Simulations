@@ -1,0 +1,8 @@
+tolerance 2.0
+filetype xyz
+output dense_melt.xyz
+
+structure single_chain_2000.xyz
+  number 5
+  inside box -300.0 -300.0 -300.0 300.0 300.0 300.0
+end structure
